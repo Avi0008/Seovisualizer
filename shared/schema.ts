@@ -1,7 +1,16 @@
 import { z } from "zod";
 
 export const urlAnalysisSchema = z.object({
-  url: z.string().url("Please enter a valid URL"),
+  url: z.string()
+    .min(1, "Please enter a URL")
+    .transform((val) => {
+      // Add https:// if no protocol is specified
+      if (!val.startsWith('http://') && !val.startsWith('https://')) {
+        return `https://${val}`;
+      }
+      return val;
+    })
+    .pipe(z.string().url("Please enter a valid URL")),
 });
 
 export type UrlAnalysisRequest = z.infer<typeof urlAnalysisSchema>;

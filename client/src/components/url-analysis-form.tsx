@@ -68,7 +68,7 @@ export default function UrlAnalysisForm({ onAnalysisStart, onAnalysisComplete, o
                   <FormLabel className="text-sm font-medium">Website URL</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="https://example.com"
+                      placeholder="example.com or https://example.com"
                       {...field}
                       className="px-4 py-3 text-base"
                     />
