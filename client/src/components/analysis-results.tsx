@@ -6,7 +6,6 @@ import RecommendationsPanel from './recommendations-panel';
 import { SeoDashboard } from './seo-dashboard';
 import { useState } from 'react';
 import { Eye, List, BarChart3 } from 'lucide-react';
-import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from './ui/resizable';
 
 interface AnalysisResultsProps {
   result: SeoAnalysisResult;
@@ -45,30 +44,10 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
         </div>
       </div>
 
-      {/* Horizontal Resizable Layout */}
-      <ResizablePanelGroup direction="horizontal" className="min-h-[600px] rounded-lg border">
-        {/* Summary View Panel */}
-        <ResizablePanel defaultSize={50} minSize={30}>
-          <div className="h-full p-6 bg-white">
-            <div className="flex items-center gap-2 mb-4">
-              <BarChart3 className="w-5 h-5 text-blue-600" />
-              <h2 className="text-lg font-semibold text-slate-900">Summary View</h2>
-            </div>
-            <SeoDashboard result={result} />
-          </div>
-        </ResizablePanel>
-
-        <ResizableHandle withHandle />
-
-        {/* Detailed View Panel */}
-        <ResizablePanel defaultSize={50} minSize={30}>
-          <div className="h-full p-6 bg-slate-50">
-            <div className="flex items-center gap-2 mb-4">
-              <List className="w-5 h-5 text-blue-600" />
-              <h2 className="text-lg font-semibold text-slate-900">Detailed View</h2>
-            </div>
-            <div className="h-full overflow-y-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+      {/* Content based on view mode */}
+      {viewMode === 'summary' ? (
+        <SeoDashboard result={result} />
+      ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
       
       {/* Left Column: Analysis Details */}
@@ -190,15 +169,12 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
       </div>
 
         {/* Right Column: Previews */}
-                <div className="space-y-6">
-                  <SocialPreviews result={result} />
-                  <RecommendationsPanel result={result} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </ResizablePanel>
-      </ResizablePanelGroup>
+        <div className="space-y-6">
+          <SocialPreviews result={result} />
+          <RecommendationsPanel result={result} />
+        </div>
+        </div>
+      )}
     </div>
   );
 }
