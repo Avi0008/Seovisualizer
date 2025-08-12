@@ -3,14 +3,52 @@ import OverallScore from './overall-score';
 import MetaTagsAnalysis from './meta-tags-analysis';
 import SocialPreviews from './social-previews';
 import RecommendationsPanel from './recommendations-panel';
+import { SeoDashboard } from './seo-dashboard';
+import { useState } from 'react';
+import { Eye, List, BarChart3 } from 'lucide-react';
 
 interface AnalysisResultsProps {
   result: SeoAnalysisResult;
 }
 
 export default function AnalysisResults({ result }: AnalysisResultsProps) {
+  const [viewMode, setViewMode] = useState<'summary' | 'detailed'>('summary');
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+    <div className="space-y-6">
+      {/* View Mode Toggle */}
+      <div className="flex justify-center">
+        <div className="bg-white rounded-lg p-1 shadow-sm border border-slate-200">
+          <button
+            onClick={() => setViewMode('summary')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+              viewMode === 'summary'
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <BarChart3 className="w-4 h-4" />
+            Summary View
+          </button>
+          <button
+            onClick={() => setViewMode('detailed')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+              viewMode === 'detailed'
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <List className="w-4 h-4" />
+            Detailed View
+          </button>
+        </div>
+      </div>
+
+      {/* Content based on view mode */}
+      {viewMode === 'summary' ? (
+        <SeoDashboard result={result} />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
       
       {/* Left Column: Analysis Details */}
       <div className="lg:col-span-2 space-y-6">
@@ -130,11 +168,13 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
         </div>
       </div>
 
-      {/* Right Column: Previews */}
-      <div className="space-y-6">
-        <SocialPreviews result={result} />
-        <RecommendationsPanel result={result} />
-      </div>
+        {/* Right Column: Previews */}
+        <div className="space-y-6">
+          <SocialPreviews result={result} />
+          <RecommendationsPanel result={result} />
+        </div>
+        </div>
+      )}
     </div>
   );
 }
