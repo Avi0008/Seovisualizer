@@ -21,7 +21,7 @@ export default function SocialPreviews({ result }: SocialPreviewsProps) {
   return (
     <>
       {/* Google Preview */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-4">Google Search Preview</h3>
         
         <div className="border border-slate-200 rounded-lg p-4 bg-slate-50">
@@ -48,14 +48,14 @@ export default function SocialPreviews({ result }: SocialPreviewsProps) {
       </div>
 
       {/* Facebook Preview */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-4">Facebook Preview</h3>
         
         <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
           <img 
             src={result.previews.facebook.image}
             alt="Preview" 
-            className="w-full h-40 object-cover"
+            className="w-full h-32 sm:h-40 object-cover"
           />
           <div className="p-4">
             <div className="text-xs text-slate-500 uppercase tracking-wide mb-1">{result.previews.facebook.domain}</div>
@@ -70,14 +70,14 @@ export default function SocialPreviews({ result }: SocialPreviewsProps) {
       </div>
 
       {/* Twitter Preview */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-4">Twitter/X Preview</h3>
         
         <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
           <img 
             src={result.previews.twitter.image}
             alt="Preview" 
-            className="w-full h-40 object-cover"
+            className="w-full h-32 sm:h-40 object-cover"
           />
           <div className="p-4">
             <h4 className="font-semibold text-slate-900 mb-2 line-clamp-2">
@@ -95,7 +95,7 @@ export default function SocialPreviews({ result }: SocialPreviewsProps) {
       </div>
 
       {/* Export Section */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-4">Export Analysis</h3>
         
         <div className="space-y-3">

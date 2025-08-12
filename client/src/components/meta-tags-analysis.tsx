@@ -64,13 +64,13 @@ function MetaTagItem({ tag }: { tag: MetaTag }) {
   };
 
   return (
-    <div className="p-6">
-      <div className="flex items-start justify-between mb-3">
-        <div className="flex items-center space-x-3">
+    <div className="p-4 sm:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3">
+        <div className="flex items-center space-x-3 mb-2 sm:mb-0">
           <div className={`w-6 h-6 rounded-full ${getStatusColor(tag.status)} flex items-center justify-center`}>
             {getStatusIcon(tag.status)}
           </div>
-          <div>
+          <div className="flex-1">
             <h4 className="font-medium text-slate-900">{tag.name}</h4>
             <p className="text-sm text-slate-600">
               {tag.name === 'Title Tag' && 'Primary title for search results'}
@@ -80,7 +80,7 @@ function MetaTagItem({ tag }: { tag: MetaTag }) {
             </p>
           </div>
         </div>
-        <span className={`px-2 py-1 ${getStatusBadge(tag.status)} text-xs font-medium rounded`}>
+        <span className={`px-2 py-1 ${getStatusBadge(tag.status)} text-xs font-medium rounded whitespace-nowrap`}>
           {getStatusText(tag.status)}
         </span>
       </div>
@@ -116,7 +116,7 @@ function MetaTagItem({ tag }: { tag: MetaTag }) {
 export default function MetaTagsAnalysis({ result }: MetaTagsAnalysisProps) {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-slate-200">
-      <div className="p-6 border-b border-slate-200">
+      <div className="p-4 sm:p-6 border-b border-slate-200">
         <h3 className="text-lg font-semibold text-slate-900">Meta Tags Analysis</h3>
       </div>
       

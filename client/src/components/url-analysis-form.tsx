@@ -65,12 +65,12 @@ export default function UrlAnalysisForm({ onAnalysisStart, onAnalysisComplete, o
               name="url"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Website URL</FormLabel>
+                  <FormLabel className="text-sm font-medium">Website URL</FormLabel>
                   <FormControl>
                     <Input 
                       placeholder="https://example.com"
                       {...field}
-                      className="px-4 py-3"
+                      className="px-4 py-3 text-base"
                     />
                   </FormControl>
                   <FormMessage />
@@ -82,7 +82,7 @@ export default function UrlAnalysisForm({ onAnalysisStart, onAnalysisComplete, o
             <Button 
               type="submit" 
               disabled={analysisMutation.isPending}
-              className="px-6 py-3 bg-brand-blue hover:bg-blue-700 focus:ring-2 focus:ring-brand-blue focus:ring-offset-2"
+              className="w-full sm:w-auto px-6 py-3 h-12 bg-brand-blue hover:bg-blue-700 focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 text-white font-medium"
             >
               <Search className="w-4 h-4 mr-2" />
               {analysisMutation.isPending ? 'Analyzing...' : 'Analyze'}

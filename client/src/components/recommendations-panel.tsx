@@ -33,7 +33,7 @@ export default function RecommendationsPanel({ result }: RecommendationsPanelPro
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6">
       <h3 className="text-lg font-semibold text-slate-900 mb-4">Recommendations</h3>
       
       <div className="space-y-4">

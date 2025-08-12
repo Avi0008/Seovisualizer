@@ -10,10 +10,10 @@ interface AnalysisResultsProps {
 
 export default function AnalysisResults({ result }: AnalysisResultsProps) {
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
       
       {/* Left Column: Analysis Details */}
-      <div className="xl:col-span-2 space-y-6">
+      <div className="lg:col-span-2 space-y-6">
         
         {/* Overall Score */}
         <OverallScore result={result} />
@@ -23,13 +23,13 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
 
         {/* Open Graph Analysis */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200">
-          <div className="p-6 border-b border-slate-200">
+          <div className="p-4 sm:p-6 border-b border-slate-200">
             <h3 className="text-lg font-semibold text-slate-900">Open Graph Tags</h3>
             <p className="text-sm text-slate-600">Controls how content appears when shared on social media</p>
           </div>
           
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 sm:p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
                 <span className="text-sm font-medium text-slate-700">og:title</span>
                 <span className={`px-2 py-1 text-xs rounded ${
@@ -76,13 +76,13 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
 
         {/* Twitter Card Analysis */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200">
-          <div className="p-6 border-b border-slate-200">
+          <div className="p-4 sm:p-6 border-b border-slate-200">
             <h3 className="text-lg font-semibold text-slate-900">Twitter Card Tags</h3>
             <p className="text-sm text-slate-600">Optimizes appearance on Twitter/X platform</p>
           </div>
           
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 sm:p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
                 <span className="text-sm font-medium text-slate-700">twitter:card</span>
                 <span className={`px-2 py-1 text-xs rounded ${
